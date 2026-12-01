@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass UI Mockup</title>
+<style>
+:root{--nav:#170a32;--ink:#252746;--muted:#9a9cab;--paper:#fff;--bg:#eeedf3;--line:#e4e3e9;--blue:#302c91}
+*{box-sizing:border-box}
+body{margin:0;background:#100720;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:700;padding-bottom:85px}
+.top{height:88px;background:var(--nav);color:white;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:5;font-size:clamp(22px,5vw,36px);padding:0 20px}
+.back{position:absolute;left:8%;font-size:44px;font-weight:400;line-height:1;cursor:pointer}
+.date{display:flex;gap:14px;align-items:center;justify-content:center;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.chev{font-size:26px}
+.shell{max-width:920px;margin:auto;background:var(--bg);padding:24px 3.5% 40px;min-height:100vh}
+.card{background:white;border-radius:28px;overflow:hidden;box-shadow:0 12px 30px #29233a16}
+.clock{text-align:right;font-size:30px;padding:24px 30px 12px;font-variant-numeric:tabular-nums}
+.qr{width:100%;height:auto;min-height:0;background:white;border:1px solid #d6d6d9;border-radius:18px;padding:4px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.qr svg{display:block;width:100%;height:auto;aspect-ratio:1/1;shape-rendering:crispEdges;transform:scale(1)}
+.qr .demo-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-25deg);background:#ffffffed;border:3px solid #85858b;border-radius:16px;padding:12px 24px;color:#68686e;font-size:clamp(22px,5vw,48px);font-weight:900;letter-spacing:2px;text-align:center;white-space:nowrap;box-shadow:0 3px 8px #0002;pointer-events:none}
+.passno{text-align:center;color:var(--muted);font-size:30px;letter-spacing:1px;padding:24px 10px 28px}.passno strong{color:var(--ink);margin-left:18px}
+.details{border-top:2px solid var(--line);padding:42px 5% 38px;min-height:360px}.dash{font-size:30px;margin:0 0 14px}.label{font-size:19px;color:var(--muted);margin:26px 0 10px}.rule{height:2px;background:var(--line);margin:38px 0}.journeys{display:flex;align-items:center;justify-content:space-between;font-size:22px}.journeys a,.conditions{color:var(--blue);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.footer{position:relative;background:#f6f5f9;padding:44px 5% 46px;overflow:hidden;min-height:430px}.watermark{position:absolute;inset:-10%;display:flex;flex-direction:column;justify-content:space-around;transform:rotate(-16deg);color:#e8e7ee;font-size:clamp(32px,7vw,72px);white-space:nowrap;letter-spacing:2px;pointer-events:none}.footergrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px 24px;color:var(--muted);font-size:28px}.footergrid .value{color:var(--ink);font-size:36px;margin-top:18px}.conditions{position:relative;display:block;font-size:28px;margin-top:70px}
+.bottomnav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(920px,100%);height:78px;background:#fff;border-top:1px solid #e5e4eb;display:grid;grid-template-columns:repeat(4,1fr);z-index:20;padding:7px 8px max(7px,env(safe-area-inset-bottom));box-shadow:0 -6px 22px #17102a14}
+.navitem{border:0;background:transparent;color:#9293a2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 12px system-ui;cursor:pointer;border-radius:12px}.navitem .navicon{width:25px;height:25px;display:block}.navitem .navicon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.navitem.active{color:#302c91;background:#f1f0fa}
+.view-placeholder{min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:#fff;border-radius:26px;color:var(--ink)}.view-placeholder .bigicon{font-size:54px;margin-bottom:16px}.view-placeholder h2{font-size:30px;margin:0 0 10px}.view-placeholder p{font-size:16px;color:var(--muted);max-width:320px;line-height:1.5;margin:0}
+.demo{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10;background:#ffeebc;color:#634d09;border:1px solid #f4df91;border-radius:30px;padding:10px 16px;font-size:12px;letter-spacing:1px;box-shadow:0 5px 16px #0002;white-space:nowrap}
+@media(max-width:600px){.top{height:86px}.back{left:8%;font-size:42px}.date{font-size:clamp(18px,4.7vw,26px)}.shell{padding:22px 3.5% 36px}.clock{font-size:28px;padding:22px 26px 12px}.qrwrap{margin:0 4%;padding:5.5%}.qr{min-height:420px;height:68vh}.passno{font-size:26px}.details{padding:38px 5%}.dash{font-size:26px}.label{font-size:18px}.journeys{font-size:20px;gap:10px}.footergrid{font-size:24px}.footergrid .value{font-size:32px}.conditions{font-size:24px;margin-top:58px}}
+</style>
+</head>
+<body>
+<header class="top"><span class="back" aria-label="Back">‹</span><div class="date">Tuesday 1 December <span class="chev">⌄</span></div></header>
+<main class="shell"><article class="card">
+<div class="clock" id="clock">14:53:58</div>
+<div class="qrwrap"><div class="qr"><svg id="qr-pattern" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div class=></div></div></div>
+<div class="passno">PASS NUMBER <strong>FH4D3S</strong></div>
+<section class="details"><p class="dash">Interrail Global Pass</p><p class="dash">1st Class Adult</p><div class="label">Valid on</div><p class="dash">01-12-2026</p><div class="rule"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 10px;padding:10px 0 25px;font-size:clamp(16px,4vw,28px);">
+<div style="color:var(--muted)">Name</div><div style="text-align:right;color:var(--ink)">E.Egger</div>
+<div style="color:var(--muted)">Date of birth</div><div style="text-align:right;color:var(--ink)">09-05-2004</div>
+<div style="color:var(--muted)">Residence</div><div style="text-align:right;color:var(--ink)">Netherlands</div>
+<div style="color:var(--muted)">ID number</div><div style="text-align:right;color:var(--ink)">ends with P74</div>
+<div style="color:var(--muted)">Activated on</div><div style="text-align:right;color:var(--ink)">30-11-2026, 10:05</div>
+<div style="color:var(--muted)">Last online</div><div style="text-align:right;color:var(--ink)">01-12-2026, 16:34</div>
+</div>
+<div class="rule"></div>
+<div class="journeys"><span>Journeys</span><a>Edit journeys</a></div>
+<div style="display:flex;align-items:flex-start;gap:22px;margin-top:35px;font-size:26px;line-height:1.35;"><span style="display:inline-block;width:17px;height:17px;border:4.5px solid var(--ink);border-radius:50%;margin-top:7px;flex-shrink:0;"></span><span>Roma Termini 18:50 – Milano Centrale 22:00 FR 9662</span></div></section>
+<section class="footer"><div class="watermark"><span>GLOBAL PASS · 1ST CLASS</span><span>GLOBAL PASS · 1ST CLASS</span><span>GLOBAL PASS · 1ST CLASS</span></div><div class="footergrid">
+<div>Issuer<div class="value">9901</div></div><div>CIV<div class="value"></div></div><div>Issued on<div class="value">24-11-2026</div></div><div>Last day of validity<div class="value">15-12-2026</div></div>
+</div><a class="conditions">View the Conditions of Use of the Pass</a></section>
+</article></main>
+<nav class="bottomnav" aria-label="Main navigation">
+<button class="navitem" data-view="planner"><span class="navicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span>Planner</span></button>
+<button class="navitem" data-view="trip"><span class="navicon"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"></rect><path d="M9 7h6M9 11h6M9 15h6"></path></svg></span><span>My Trip</span></button>
+<button class="navitem active" data-view="pass"><span class="navicon"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"></path><path d="M8 9h8M8 12h5"></path></svg></span><span>My Pass</span></button>
+<button class="navitem" data-view="more"><span class="navicon"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></span><span>More</span></button>
+</nav>
+<div class="demo"></div>
+<script>
+const N=61, grid=Array.from({length:N},()=>Array(N).fill(null));
+function finder(r0,c0){for(let r=-1;r<=7;r++)for(let c=-1;c<=7;c++){let y=r0+r,x=c0+c;if(y<0||x<0||y>=N||x>=N)continue;const inside=r>=0&&r<=6&&c>=0&&c<=6,border=r===0||r===6||c===0||c===6,center=r>=2&&r<=4&&c>=2&&c<=4;grid[y][x]=inside&&(border||center)}}
+finder(0,0);finder(0,N-7);finder(N-7,0);
+for(let r=9;r<N-9;r+=12)for(let c=9;c<N-9;c+=12){if(grid[r][c]!==null)continue;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)grid[r+y][c+x]=Math.max(Math.abs(y),Math.abs(x))!==1}
+for(let i=8;i<N-8;i++){if(grid[6][i]===null)grid[6][i]=i%2===0;if(grid[i][6]===null)grid[i][6]=i%2===0}
+for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]===null)grid[r][c]=Math.random()<.5;
+const svg=document.getElementById('qr-pattern');svg.setAttribute('viewBox',`0 0 ${N} ${N}`);let path='';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c])path+=`M${c} ${r}h1v1h-1z`;svg.innerHTML=`<rect width="${N}" height="${N}" fill="#fff"/><path d="${path}" fill="#000"/>`;
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}tick();setInterval(tick,1000);
+document.querySelector('.back').onclick=()=>history.back();document.querySelector('.date').onclick=()=>alert('Demo date selector');document.querySelector('.journeys a').onclick=()=>alert('Demo journeys editor');document.querySelector('.conditions').onclick=()=>alert('Demo: conditions link');
+const main=document.querySelector('main'),passMarkup=main.innerHTML;const views={planner:['◷','Planner','Plan your journeys here. This is a demonstration screen.'],trip:['▱','My Trip','Your planned trips will appear here. This is a demonstration screen.'],more:['⋯','More','Additional settings and information will appear here. This is a demonstration screen.']};
+document.querySelectorAll('.navitem').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b===btn));const v=btn.dataset.view;if(v==='pass'){main.innerHTML=passMarkup;tick();main.querySelector('.date').onclick=()=>alert('Demo date selector');main.querySelector('.journeys a').onclick=()=>alert('Demo journeys editor');main.querySelector('.conditions').onclick=()=>alert('Demo: conditions link');}else{const d=views[v];main.innerHTML=`<section class="view-placeholder"><div class="bigicon">${d[0]}</div><h2>${d[1]}</h2><p>${d[2]}</p></section>`}}));
+</script>
+</body>
+</html>
