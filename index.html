@@ -42,7 +42,35 @@
     .muted { color:var(--muted); font-size:15px; font-weight:800; margin-bottom:7px; }
     .validdate { color:var(--ink); font-size:21px; font-weight:900; }
     .hr { height:1px; background:var(--line); margin:22px 0; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; row-gap:20px; }
+    .grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.grid > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.grid > div:last-child {
+  border-bottom: none;
+}
+
+.grid .k {
+  flex: 0 0 42%;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.grid .v {
+  flex: 1;
+  text-align: right;
+}
     .k { color:var(--muted); font-size:14px; font-weight:800; margin-bottom:7px; }
     .v { color:var(--ink); font-size:17px; font-weight:800; overflow-wrap:anywhere; }
     .journeyhead { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:15px; }
